@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С 8 Марта</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg,#ff9ecb,#ff6fa5);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Светящаяся надпись */
+.title{
+    font-size:60px;
+    margin-top:40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white,0 0 20px #ff4da6,0 0 30px #ff4da6;
+    }
+    to{
+        text-shadow:0 0 20px white,0 0 40px #ff1493,0 0 60px #ff1493;
+    }
+}
+
+/* Сердце */
+.heart{
+    position:relative;
+    width:200px;
+    height:200px;
+    background:#ff1a75;
+    margin:80px auto;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:#ff1a75;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-100px;
+    left:0;
+}
+
+.heart:after{
+    left:100px;
+    top:0;
+}
+
+@keyframes beat{
+    0%{ transform:rotate(-45deg) scale(1);}
+    50%{ transform:rotate(-45deg) scale(1.1);}
+    100%{ transform:rotate(-45deg) scale(1);}
+}
+
+/* Комплименты */
+.compliments{
+    position:absolute;
+    bottom:30px;
+    width:100%;
+    font-size:22px;
+    line-height:1.8;
+}
+
+/* Розочки */
+.rose{
+    position:fixed;
+    top:-50px;
+    font-size:30px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">С 8 марта, любимая!!!</div>
+
+<div class="heart"></div>
+
+<div class="compliments">
+Нежная • Красивая • Прекрасная • Очаровательная • Умная • Добрая • Милая •
+Великолепная • Чудесная • Солнечная • Удивительная • Ласковая •
+Неповторимая • Яркая • Волшебная • Невероятная • Очаровательная •
+Роскошная • Любимая • Самая лучшая
+</div>
+
+<script>
+
+/* падающие розы */
+function createRose(){
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random()*100+"vw";
+    rose.style.animationDuration = (3+Math.random()*5)+"s";
+    document.body.appendChild(rose);
+
+    setTimeout(()=>{
+        rose.remove();
+    },8000);
+}
+
+setInterval(createRose,300);
+
+</script>
+
+</body>
+</html>
